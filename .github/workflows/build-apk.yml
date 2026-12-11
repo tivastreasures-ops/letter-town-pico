@@ -31,6 +31,9 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/app-release.apk out/LetterTown-PICO.apk
           ls -la out
+          echo "Models packed: $(unzip -l out/LetterTown-PICO.apk | grep -c 'assets/models/.*\.glb')"
+          echo "Voice lines packed: $(unzip -l out/LetterTown-PICO.apk | grep -c 'assets/audio/.*\.mp3')"
+          echo "Game files packed: $(unzip -l out/LetterTown-PICO.apk | grep -c 'lettertown/.*\.json')"
 
       - uses: actions/upload-artifact@v4
         with:
