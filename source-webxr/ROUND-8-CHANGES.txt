@@ -1,0 +1,81 @@
+
+R8-17
+- Fixed: QWERTY row overlap; null 'lesson' error; blank white cards before the game starts; Player's Garden text.
+- Town: broken "Welcome to Letter Town" sign removed (restored sign still appears when the story is finished); community board rebuilt in 3D to match the map art; Word Cart and Flower Cart moved apart; Phineas stands in front of his green workshop facing the player; fewer trees; river around the town with hills and snowy mountains beyond it as a clear edge.
+- Seeds: Buy 1 or 5-pack for every flower (5-pack 20 / 30 / 45); packet is two-sided with the name on both faces; "Grows" letters now list vowels first, then the rest alphabetically (Zinnia = A I N Z).
+- Word Cart line ("only goods you deliberately place...") plays once. Clay vase added; flowers sit correctly in whichever vase is chosen.
+- Story picker: plain word types (no "base-form"), story text hidden until every blank is filled, your own words listed first. The Mayor's "everything we need" now waits for 12 discovered words.
+- Spelling Book: real paper-page look; ruled lines only in the journal.
+- Letter tiles: a wooden tray holds one tile per letter with a count badge; pinch a tile, set it in the word row, lift it back out. Poke keyboard still works.
+- Not done in R8-17: Hudson by the sign, Kit through her front door, the misplaced tree, a Meshy-quality community board and extra 3D vases (blue and clay are the only two besides glass).
+- Town book: new thinned model (1.5 MB, 2,384 triangles), resized to sit flat on the table.
+- Fix: leaving VR (Exit button) could leave the screen black. The flat view (camera, projection, canvas size) is now restored when the headset session ends, and a failed step in the exit handler can no longer stop the rest.
+
+R8-17e (Nov 17, evening)
+- Screen placement safety: saved screen distance and size are corrected on load and at every layout. Distance is kept between 80 cm and 150 cm, and size is limited so the whole screen fits in view (about 97% at 80 cm). Settings sliders now use the same limits. Artwork unchanged.
+- Recenter now retries at 0.6, 1.8 and 3.5 seconds after entering VR, and waits for a real head pose before placing the stage, so a stale first reading can no longer leave the screen on top of you.
+- Shovel hidden for now (the trowel model line is commented out, to bring back later).
+
+R8-17f (Nov 17, late evening) - from the Director's playtest
+- Walking neighbors: fully lifted onto the ground (feet were partly sunk), plus a small extra lift.
+- Hudson made larger at the desk (0.46 to 0.62).
+- Clay vase is now her Meshy Orange Floral Vase (assets/models/flowers/vase_orange.glb). The hand-built clay vase is hidden.
+- Community garden plots: dirt now sits under the stone plots so the plants no longer float.
+- Tool tray: a grab handle on the front edge so it is clear it slides left and right.
+
+R8-17g (Nov 17, late evening)
+- Community garden: point at or touch a grown flower in the neighbor garden to pick it. You get the letter and a cut flower, and the plot is freed.
+- Story pickers: the "choose a..." wording is gone from the blank list, the blank header and the hint (now just the word type). Hudson's story no longer shows the story text before every blank is filled.
+
+R8-17h (Nov 17, late evening)
+- Home tab now shows the cottage from the front (facade), not the dollhouse cutaway. The four facade pictures (assets/scene/facade_*.png) are rendered from the same 3D cottage models that stand in town. The long Seeds line and the storage line were shortened so they no longer run into each other.
+
+R8-17i
+- Tutorial: removed the green disc and brown pedestal that sat over every dialogue card. Hudson, Snowy and the others now stand on the ground to the left of the card, with their homes.
+- Seed card: has a wooden stick handle, tilts back and turns to face you while it rests on the tray.
+- Vase: thin flower models (flax, violet, jonquil, plumeria) are doubled crosswise and every flower is turned a different way, so none read as a flat sheet.
+
+R8-17j
+- Tutorial book: the Map tab now shows the town map picture instead of a text list.
+
+R8-17k
+- Community garden: the Cozy Bulletin Board (the Librarian's 4,750-triangle v2, 0.95 MB) now stands behind the fence at the right end. Position and size need a look in the headset.
+
+R8-17l
+- Pink cloud: five lilac clouds (the Librarian's pink_cloud_v1, 10,303 triangles) drift slowly at the town edge. The sky and the fluffy clouds are unchanged.
+
+R8-17m
+- Housewarming gift: the present box is replaced by the blue gift bag (the Librarian's blue_gift_bag_v1, 3.8 MB).
+
+R8-17n
+- Seed shop screen: the seed shop artwork now shows at the left with Kit standing in front, and the seed packets sit on the shelf rows.
+
+R8-17o
+- World edge: the Librarian's kit is placed from town_layout_v1.json: 32 low-poly trees, 24 shrubs, 12 rocks and the bridge, in a ring 16 m or more from every teleport spot. Not yet integrated, by design: the distant panels, the replacement roads and the replacement river, because of seams and double rendering.
+
+R8-17p
+- Approved map: the random shrub scatter and the fountain bush ring are gone. Landscaping is hand-placed with clear space around the residents (the Librarian's branch, applied to this build).
+- South entrance: a continuous cobblestone road runs from the board path to the bridge, the welcome sign (the archway) stands over it at the south entrance, and Hudson stands beside it, one metre tall. There is a new 'gate' teleport spot.
+- Not done yet: the river replacement, the background panels, and moving the board and workshop to the map.
+
+R8-17q
+- No code changes to the town beyond 17p. I tried the Librarian's river and the twelve background panels and took both back out: the panels showed as floating painted pieces in the sky and the new river rendered dark slate. The existing river and hills stay.
+
+R8-17r
+- Six new voice lines wired: Kit K15 (keep shopping or check out), Hudson H28, H29 and X01, Merry M17, Phineas P14. Each plays in its own character's voice.
+
+R8-18 (final)
+- World edge: the Librarian's river replaces the flat ring (same bright blue), and her twelve scenery panels replace the cone mountains. The panels are scaled to meet without gaps.
+- Not changed: board and workshop positions, extra cottages, and the Quest session test (yours).
+
+R8-19
+- Cache: index.html and the script imports carry a version tag and a no-cache header, so the Quest browser fetches the new files. (Your video footer showed an older build, not R8-18.)
+- Neighbors (kids) hide while a resident is speaking, so nobody stands in front of Phineas's house during his lesson.
+- Letter tray: moved 16 cm farther from you (the tile row 16 cm too). Garden tray handle: moved to the near end of the tray.
+R8-20: tutorial vignette homes fixed. Snowy now stands in front of the town hall (was Phineas's workshop cottage); Phineas gets the workshop cottage. Footer Build R8-20; cache tag v=20.
+R8-21: screen-draw errors are now always caught (logged, board falls back to the loading screen) instead of freezing the render loop when a save exists. Per Dean's review. Footer Build R8-21.
+R8-22: real residents at their real places for lessons (no miniature scenes); old white clouds removed, 10 pink clouds; town book larger; tool tray handle on the long side; Super Grow faces the player; TABLE button hides/shows the wooden planks; seed shop teleport spot moved off the flower cart.
+
+R8-23: Distant hills panels flipped upright (art was upside down). Flower arranging area (vase and flower rows) moved to the front-middle of the table, within easy reach.
+
+R8-24: Wired three more recorded lines into play (M15 first bloom, K12 purchase, R13/R20 message board). 19 recorded lines remain unplayed: they belong to replay prompts, sold-out and trade moments, decorating (still 'coming soon') and cart-stocking events that do not exist yet.
