@@ -21,10 +21,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Test the game rules
-        run: ./gradlew -p core test --no-daemon
+        # Maven Central sometimes answers "too many requests"; wait and try again.
+        run: |
+          for i in 1 2 3 4; do ./gradlew -p core test --no-daemon && exit 0; echo "Retrying in $((i*30)) s"; sleep $((i*30)); done; exit 1
 
       - name: Build the APK
-        run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
+        run: |
+          for i in 1 2 3 4; do ./gradlew :app:assembleRelease --no-daemon --stacktrace && exit 0; echo "Retrying in $((i*30)) s"; sleep $((i*30)); done; exit 1
 
       - name: Name the APK
         run: |
